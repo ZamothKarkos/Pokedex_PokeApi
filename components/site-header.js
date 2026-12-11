@@ -94,6 +94,13 @@ class SiteHeader extends HTMLElement {
       aplicarTema(novo);
       try { localStorage.setItem(CHAVE_TEMA, novo); } catch {}
       mostrarTema();
+      // Giro completo ao clicar (o ícone troca no mesmo instante)
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        temaBtn.animate(
+          [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+          { duration: 450, easing: "ease" }
+        );
+      }
     });
     mostrarTema();
 
