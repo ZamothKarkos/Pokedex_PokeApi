@@ -38,7 +38,9 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .tipos { min-height:1.6rem; }
 .card img { transition: opacity .15s; }
 .card img.trocando { opacity:.35; }
-.acoes { display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; margin-top:.7rem; }
+.acoes { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); gap:.4rem; margin-top:.7rem; }
+.acoes > button { width:100%; min-width:0; padding:.35rem .4rem; font-size:.8rem; line-height:1.2;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.2rem; text-align:center; }
 .forma-btn, .shiny-btn { padding:.3rem .8rem; border-radius:999px; cursor:pointer;
   border:1px solid var(--cor); background:transparent; color:var(--fg); font-size:.85rem; }
 .forma-btn:hover:not(:disabled) { background:var(--cor); color:#fff; }
