@@ -1,13 +1,32 @@
-:root { --bg:#f5f6fa; --fg:#1d2230; --surface:#fff; --borda:#e2e5ee; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#14161d; --fg:#eceef5; --surface:#1f232e; --borda:#2f3545; }
-}
+:root { --bg:#f5f6fa; --fg:#1d2230; --surface:#fff; --borda:#e2e5ee; color-scheme:light; }
+:root[data-tema="escuro"] { --bg:#14161d; --fg:#eceef5; --surface:#1f232e; --borda:#2f3545; color-scheme:dark; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+
+/* Fundo de pokebolas deslizando na diagonal (tema claro).
+   A imagem é um padrão contínuo de 320px: deslocar exatamente 320px e repetir
+   dá um loop sem emenda. */
+body::before { content:""; position:fixed; inset:-320px; z-index:-1; pointer-events:none;
+  background:url("../img/pokebolas.jpg") 0 0 / 320px 320px repeat; opacity:.55;
+  animation:deslizar 24s linear infinite; }
+@keyframes deslizar { to { transform:translate(320px, 320px); } }
+:root[data-tema="escuro"] body::before { display:none; }
+@media (prefers-reduced-motion: reduce) { body::before { animation:none; } }
+
+/* Textos soltos sobre o padrão ganham uma base para manter a leitura */
+:root:not([data-tema="escuro"]) main h1 { display:table; background:var(--surface);
+  border:1px solid var(--borda); border-radius:12px; padding:.35rem 1rem; }
+:root:not([data-tema="escuro"]) .aviso { justify-self:center; background:var(--surface);
+  border:1px solid var(--borda); border-radius:12px; padding:.5rem 1rem; opacity:1; }
 .site-header { background:var(--surface); border-bottom:1px solid var(--borda);
   padding:.75rem 1rem; position:sticky; top:0; z-index:5; }
 .logo { font-weight:800; font-size:1.3rem; color:#e3350d; text-decoration:none; }
 .barra { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.controles { display:flex; align-items:center; gap:.4rem; }
+.tema-toggle { display:grid; place-items:center; width:2.4rem; height:2.4rem; font-size:1.15rem; line-height:1;
+  border-radius:50%; border:2px solid transparent; background:transparent; color:var(--fg); cursor:pointer; }
+.tema-toggle:hover { border-color:#e3350d; }
+.tema-toggle:focus-visible { outline:3px solid #e3350d; outline-offset:2px; }
 .menu-toggle { display:grid; place-items:center; padding:.2rem; border-radius:50%;
   border:2px solid transparent; background:transparent; color:var(--fg); cursor:pointer;
   transition:transform .35s ease, border-color .15s; }
