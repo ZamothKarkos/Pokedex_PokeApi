@@ -7,7 +7,16 @@ body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color
 .site-header { background:var(--surface); border-bottom:1px solid var(--borda);
   padding:.75rem 1rem; position:sticky; top:0; z-index:5; }
 .logo { font-weight:800; font-size:1.3rem; color:#e3350d; text-decoration:none; }
+.barra { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.menu-toggle { display:grid; place-items:center; padding:.2rem; border-radius:50%;
+  border:2px solid transparent; background:transparent; color:var(--fg); cursor:pointer;
+  transition:transform .35s ease, border-color .15s; }
+.menu-toggle:hover { border-color:#e3350d; }
+.menu-toggle:focus-visible { outline:3px solid #e3350d; outline-offset:2px; }
+.menu-toggle[aria-expanded="true"] { transform:rotate(180deg); border-color:#e3350d; }
+@media (prefers-reduced-motion: reduce) { .menu-toggle { transition:none; } }
 nav { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem; }
+nav[hidden] { display:none; }
 nav a { padding:.3rem .75rem; border-radius:999px; text-decoration:none; color:var(--fg);
   border:1px solid var(--borda); font-size:.9rem; }
 nav a:hover { border-color: var(--cor, #e3350d); }

@@ -1,5 +1,14 @@
 import { TIPOS } from "../js/config.js";
 
+const POKEBOLA = `
+  <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
+    <circle cx="24" cy="24" r="21" fill="#fff" stroke="currentColor" stroke-width="3"/>
+    <path d="M3 24a21 21 0 0 1 42 0z" fill="#e3350d" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="3" y1="24" x2="45" y2="24" stroke="currentColor" stroke-width="3"/>
+    <circle cx="24" cy="24" r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>
+    <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+  </svg>`;
+
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const params = new URLSearchParams(location.search);
@@ -13,12 +22,37 @@ class SiteHeader extends HTMLElement {
 
     this.innerHTML = `
       <header class="site-header">
-        <a class="logo" href="index.html">Pokédex</a>
-        <nav aria-label="Principal">
+        <div class="barra">
+          <a class="logo" href="index.html">Pokédex</a>
+          <button type="button" class="menu-toggle" aria-expanded="false"
+                  aria-controls="menu-tipos" aria-label="Abrir menu de tipos">
+            ${POKEBOLA}
+          </button>
+        </div>
+        <nav id="menu-tipos" aria-label="Principal" hidden>
           <a href="index.html" ${noInicio ? 'aria-current="page"' : ""}>Início</a>
           ${links}
         </nav>
       </header>`;
+
+    const botao = this.querySelector(".menu-toggle");
+    const menu = this.querySelector("#menu-tipos");
+
+    const alternar = (abrir) => {
+      menu.hidden = !abrir;
+      botao.setAttribute("aria-expanded", String(abrir));
+      botao.setAttribute("aria-label", abrir ? "Fechar menu de tipos" : "Abrir menu de tipos");
+    };
+
+    botao.addEventListener("click", () => alternar(menu.hidden));
+
+    // Esc fecha o menu e devolve o foco ao botão
+    this.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        alternar(false);
+        botao.focus();
+      }
+    });
   }
 }
 customElements.define("site-header", SiteHeader);
