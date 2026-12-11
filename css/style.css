@@ -23,8 +23,9 @@ body::before { content:""; position:fixed; inset:-320px; z-index:-1; pointer-eve
 .logo { font-weight:800; font-size:1.3rem; color:#e3350d; text-decoration:none; }
 .barra { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .controles { display:flex; align-items:center; gap:.4rem; }
-.tema-toggle { display:grid; place-items:center; width:2.4rem; height:2.4rem; font-size:1.15rem; line-height:1;
-  border-radius:50%; border:2px solid transparent; background:transparent; color:var(--fg); cursor:pointer; }
+.tema-toggle { display:grid; place-items:center; padding:.2rem; border-radius:50%;
+  border:2px solid transparent; background:transparent; color:var(--fg); cursor:pointer; }
+.tema-toggle svg { display:block; }
 .tema-toggle:hover { border-color:#e3350d; }
 .tema-toggle:focus-visible { outline:3px solid #e3350d; outline-offset:2px; }
 .menu-toggle { display:grid; place-items:center; padding:.2rem; border-radius:50%;
