@@ -33,6 +33,7 @@ O projeto nasceu para eliminar a duplicação de um site com 9 páginas quase id
 | **Formas alternativas** | O botão **↻** percorre as formas do Pokémon (Normal → Mega → Gigantamax → …). A imagem **e os tipos** mudam conforme a forma (ex.: Mega Charizard X é Fogo/Dragão). |
 | **Versão shiny** | O botão **✨ Shiny** alterna a imagem normal/shiny. Funciona junto com as formas. |
 | **Menu único** | O cabeçalho é um Web Component reutilizado em todas as páginas, com destaque automático para a página atual. |
+| **Cartão completo** | Ordem do cartão: imagem, nome, tipos, habilidades, botões (↻ forma e ✨ shiny), texto da Pokédex e status base. |
 | **Texto da Pokédex** | Todo cartão mostra a descrição oficial do Pokémon. |
 | **Status base e habilidades** | Direto no cartão: barras dos 6 status base (HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade), o total e as habilidades (as ocultas aparecem marcadas). Mudam junto com a forma escolhida. |
 | **Carregar mais** | Os cartões aparecem de 60 em 60, para a página ficar leve. |
@@ -115,7 +116,7 @@ Camada de dados. `lerJson()` busca `data/pokemons.json`; `dadosDoJson(variante)`
 | Trecho | Papel |
 |---|---|
 | `criarCard(p)` | Gera o HTML do cartão e registra o estado dele (forma atual, shiny ligado ou não). |
-| `painelStatus(dados)` | Monta as barras de status, o total e as habilidades (exibidos direto no cartão). |
+| `painelHabilidades(dados)` / `painelStatus(dados)` | Montam as etiquetas de habilidades e as barras de status com o total. |
 | `atualizarCard(...)` | Atualiza imagem, tipos, cor, status/habilidades e botões após uma troca de forma ou shiny. |
 | `ligarEventos(container)` | Um único `click` no contêiner trata **↻** e **✨** de todos os cartões (delegação de eventos). |
 

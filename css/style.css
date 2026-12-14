@@ -73,9 +73,10 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .shiny-btn:disabled { opacity:.4; cursor:not-allowed; }
 .card:has(.shiny-btn.ativo) { box-shadow:0 0 0 2px var(--cor), 0 0 16px var(--cor); }
 
-/* ---------- Status e habilidades ---------- */
+/* ---------- Habilidades e status ---------- */
 .status { margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--borda); text-align:left; font-size:.8rem; }
-.status h3 { margin:.8rem 0 .35rem; font-size:.8rem; opacity:.75; }
+.hab { margin-top:.7rem; text-align:left; font-size:.8rem; }
+.hab h3, .status h3 { margin:0 0 .35rem; font-size:.8rem; opacity:.75; }
 .aviso-status { margin:0; text-align:center; opacity:.7; }
 .stats { margin:0; display:grid; gap:.3rem; }
 .stat { display:grid; grid-template-columns:4.4rem 2rem 1fr; align-items:center; gap:.4rem; }
@@ -92,8 +93,7 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 /* Texto da Pokédex */
 .descricao { margin:.7rem 0 0; font-size:.8rem; line-height:1.45; text-align:left; opacity:.85; }
 
-/* Cartão em coluna: botões sempre alinhados no rodapé, mesmo com textos de tamanhos diferentes */
+/* Cartão em coluna */
 .card { display:flex; flex-direction:column; }
 .card img { align-self:center; }
-.info { flex:1; }
-.acoes { margin-top:.9rem; }
+.acoes { margin-top:.8rem; }

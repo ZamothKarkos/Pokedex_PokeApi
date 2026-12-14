@@ -1,4 +1,4 @@
-// Cartão do Pokémon: HTML, painel de status e comportamento dos botões.
+// Cartão do Pokémon: HTML (tipos, habilidades, botões, texto da Pokédex, status) e botões.
 import { TIPOS, STATS, STAT_MAX, IMG } from "./config.js";
 import { resolver, dadosDoJson, tiposDe } from "./dados.js";
 
@@ -12,6 +12,16 @@ const estados = new Map();
 const badges = (tipos) =>
   tipos.map((t) => `<span class="badge" style="background:${cor(t)}">${label(t)}</span>`).join("");
 
+function painelHabilidades(d) {
+  const chips = (d.habilidades ?? []).map((h) => `<li class="chip">${h}</li>`).join("");
+  const oculta = d.habilidadeOculta
+    ? `<li class="chip oculta" title="Habilidade oculta">${d.habilidadeOculta} <small>oculta</small></li>`
+    : "";
+  return chips || oculta
+    ? `<h3>Habilidades</h3><ul class="habilidades">${chips}${oculta}</ul>`
+    : '<p class="aviso-status">Sem habilidades registradas.</p>';
+}
+
 function painelStatus(d) {
   if (!d.stats) return '<p class="aviso-status">Sem dados de status.</p>';
   const total = d.stats.reduce((a, b) => a + b, 0);
@@ -23,22 +33,14 @@ function painelStatus(d) {
         <span class="barra-stat" aria-hidden="true"><i style="width:${pct}%"></i></span>
       </div>`;
   }).join("");
-
-  const chips = (d.habilidades ?? []).map((h) => `<li class="chip">${h}</li>`).join("");
-  const oculta = d.habilidadeOculta
-    ? `<li class="chip oculta" title="Habilidade oculta">${d.habilidadeOculta} <small>oculta</small></li>`
-    : "";
-  const habilidades = chips || oculta
-    ? `<h3>Habilidades</h3><ul class="habilidades">${chips}${oculta}</ul>`
-    : "";
-
-  return `<dl class="stats">${linhas}
+  return `<h3>Status base</h3><dl class="stats">${linhas}
       <div class="stat total"><dt>Total</dt><dd>${total}</dd><span></span></div>
-    </dl>${habilidades}`;
+    </dl>`;
 }
 
 export function criarCard(p) {
   const variantes = [{ ...p, nome: "Normal" }, ...(p.formas ?? [])];
+  const dados = dadosDoJson(p);
   estados.set(p.id, { variantes, atual: 0, shiny: false });
   const botaoForma = p.formas?.length
     ? `<button type="button" class="forma-btn" aria-label="Alternar forma de ${p.nome}">
@@ -49,15 +51,14 @@ export function criarCard(p) {
       <img src="${IMG(p.id)}" alt="${p.nome}" loading="lazy" width="200" height="200">
       <h2><small>#${String(p.id).padStart(3, "0")}</small> ${p.nome}</h2>
       <div class="tipos" aria-live="polite">${badges(tiposDe(p))}</div>
-      <div class="info">
-        ${p.descricao ? `<p class="descricao">${p.descricao}</p>` : ""}
-        <section class="status" aria-label="Status e habilidades de ${p.nome}">${painelStatus(dadosDoJson(p))}</section>
-      </div>
+      <section class="hab" aria-label="Habilidades de ${p.nome}">${painelHabilidades(dados)}</section>
       <div class="acoes">
         ${botaoForma}
         <button type="button" class="shiny-btn" aria-pressed="false"
           aria-label="Ver versão shiny de ${p.nome}">✨ Shiny</button>
       </div>
+      ${p.descricao ? `<p class="descricao">${p.descricao}</p>` : ""}
+      <section class="status" aria-label="Status base de ${p.nome}">${painelStatus(dados)}</section>
     </article>`;
 }
 
@@ -76,6 +77,7 @@ function atualizarCard(card, est, dados) {
 
   card.querySelector(".tipos").innerHTML = badges(dados.tipos);
   card.style.setProperty("--cor", cor(dados.tipos[0]));
+  card.querySelector(".hab").innerHTML = painelHabilidades(dados);
   card.querySelector(".status").innerHTML = painelStatus(dados);
 
   const forma = card.querySelector(".forma-btn");
