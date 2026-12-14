@@ -75,8 +75,9 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 
 /* ---------- Habilidades e status ---------- */
 .status { margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--borda); text-align:left; font-size:.8rem; }
-.hab { margin-top:.7rem; text-align:left; font-size:.8rem; }
+.hab { margin-top:.7rem; text-align:left; font-size:.8rem; container-type:inline-size; }
 .hab h3, .status h3 { margin:0 0 .35rem; font-size:.8rem; opacity:.75; }
+.hab h3 small { font-size:.85em; font-weight:400; opacity:.8; }
 .aviso-status { margin:0; text-align:center; opacity:.7; }
 .stats { margin:0; display:grid; gap:.3rem; }
 .stat { display:grid; grid-template-columns:4.4rem 2rem 1fr; align-items:center; gap:.4rem; }
@@ -85,15 +86,28 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .barra-stat { height:.45rem; border-radius:999px; background:var(--borda); overflow:hidden; }
 .barra-stat i { display:block; height:100%; background:var(--cor); border-radius:inherit; }
 .stat.total { margin-top:.2rem; padding-top:.3rem; border-top:1px solid var(--borda); }
-.habilidades { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem; }
-.chip { padding:.1rem .6rem; border-radius:999px; border:1px solid var(--cor); }
+.habilidades { list-style:none; margin:0; padding:0; display:flex; flex-wrap:nowrap; gap:.35em;
+  font-size:min(.8rem, calc(96cqw / var(--em, 20))); } /* encolhe a fonte para caber em uma linha */
+.chip { flex:0 0 auto; white-space:nowrap; padding:.1em .35em; border-radius:999px; border:1px solid var(--cor); }
 .chip.oculta { border-style:dashed; }
-.chip small { opacity:.7; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 /* Texto da Pokédex */
-.descricao { margin:.7rem 0 0; font-size:.8rem; line-height:1.45; text-align:left; opacity:.85; }
+.descricao { margin:.7rem 0 0; padding-top:.6rem; border-top:1px dashed var(--borda);
+  font-size:.8rem; line-height:1.45; text-align:left; }
+.descricao:empty { border-top-style:dashed; }
 
 /* Cartão em coluna */
 .card { display:flex; flex-direction:column; }
 .card img { align-self:center; }
 .acoes { margin-top:.8rem; }
+
+/* Alinhamento entre cartões da mesma linha: cada cartão usa as MESMAS linhas da grade (subgrid).
+   Assim cada bloco (imagem, nome, tipos, habilidades, botões, Pokédex, status) tem a mesma altura
+   em toda a linha e as linhas divisórias ficam na mesma altura. */
+@supports (grid-template-rows: subgrid) {
+  .grid { row-gap:0; column-gap:1rem; }
+  .card { display:grid; grid-row:span 7; grid-template-rows:subgrid; row-gap:0; margin-bottom:1rem; }
+  .card img { justify-self:center; }
+  .mais { margin-top:1rem; }
+}

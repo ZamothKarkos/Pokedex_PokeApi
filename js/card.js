@@ -12,14 +12,27 @@ const estados = new Map();
 const badges = (tipos) =>
   tipos.map((t) => `<span class="badge" style="background:${cor(t)}">${label(t)}</span>`).join("");
 
+// Habilidades sempre lado a lado, numa única linha. A fonte é reduzida (via CSS, usando
+// a variável --em) conforme o tamanho total dos nomes, para tudo caber na largura do cartão.
+const LARGURA_CHAR = 0.6;  // largura média de um caractere, em "em"
+const EXTRA_CHIP = 0.85;   // padding + borda de cada etiqueta, em "em"
+const ESPACO = 0.35;       // espaço entre etiquetas, em "em"
+
 function painelHabilidades(d) {
-  const chips = (d.habilidades ?? []).map((h) => `<li class="chip">${h}</li>`).join("");
-  const oculta = d.habilidadeOculta
-    ? `<li class="chip oculta" title="Habilidade oculta">${d.habilidadeOculta} <small>oculta</small></li>`
+  const normais = d.habilidades ?? [];
+  const oculta = d.habilidadeOculta;
+  const nomes = [...normais, ...(oculta ? [oculta] : [])];
+  if (!nomes.length) return '<p class="aviso-status">Sem habilidades registradas.</p>';
+
+  const em = nomes.reduce((t, n) => t + n.length * LARGURA_CHAR + EXTRA_CHIP, 0)
+           + ESPACO * (nomes.length - 1);
+  const chips = normais.map((h) => `<li class="chip">${h}</li>`).join("");
+  const chipOculta = oculta
+    ? `<li class="chip oculta" title="Habilidade oculta">${oculta}<span class="sr"> (oculta)</span></li>`
     : "";
-  return chips || oculta
-    ? `<h3>Habilidades</h3><ul class="habilidades">${chips}${oculta}</ul>`
-    : '<p class="aviso-status">Sem habilidades registradas.</p>';
+  const legenda = oculta ? ' <small>(tracejada = oculta)</small>' : "";
+  return `<h3>Habilidades${legenda}</h3>
+    <ul class="habilidades" style="--em:${em.toFixed(2)}">${chips}${chipOculta}</ul>`;
 }
 
 function painelStatus(d) {
@@ -57,7 +70,7 @@ export function criarCard(p) {
         <button type="button" class="shiny-btn" aria-pressed="false"
           aria-label="Ver versão shiny de ${p.nome}">✨ Shiny</button>
       </div>
-      ${p.descricao ? `<p class="descricao">${p.descricao}</p>` : ""}
+      <p class="descricao">${p.descricao ?? ""}</p>
       <section class="status" aria-label="Status base de ${p.nome}">${painelStatus(dados)}</section>
     </article>`;
 }

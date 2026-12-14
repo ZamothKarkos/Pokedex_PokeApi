@@ -116,7 +116,7 @@ Camada de dados. `lerJson()` busca `data/pokemons.json`; `dadosDoJson(variante)`
 | Trecho | Papel |
 |---|---|
 | `criarCard(p)` | Gera o HTML do cartão e registra o estado dele (forma atual, shiny ligado ou não). |
-| `painelHabilidades(dados)` / `painelStatus(dados)` | Montam as etiquetas de habilidades e as barras de status com o total. |
+| `painelHabilidades(dados)` / `painelStatus(dados)` | Montam as etiquetas de habilidades (sempre lado a lado, com a fonte reduzida automaticamente para caber) e as barras de status com o total. |
 | `atualizarCard(...)` | Atualiza imagem, tipos, cor, status/habilidades e botões após uma troca de forma ou shiny. |
 | `ligarEventos(container)` | Um único `click` no contêiner trata **↻** e **✨** de todos os cartões (delegação de eventos). |
 
@@ -125,6 +125,8 @@ Camada de dados. `lerJson()` busca `data/pokemons.json`; `dadosDoJson(variante)`
 Só a página: lê `?tipo=`, filtra a lista, define o título e renderiza 60 cartões por vez com o botão "Carregar mais".
 
 ### `css/style.css`
+
+Os cartões usam **subgrid**: cada cartão ocupa as mesmas 7 linhas da grade (imagem, nome, tipos, habilidades, botões, Pokédex, status), então os blocos e as linhas divisórias ficam alinhados entre os cartões da mesma linha.
 
 Variáveis CSS (`--bg`, `--fg`, `--surface`, `--borda`) com valores para modo claro e escuro. Cada cartão recebe a variável `--cor` (cor do tipo primário da variante exibida), usada na borda, nos botões e no brilho do shiny.
 
