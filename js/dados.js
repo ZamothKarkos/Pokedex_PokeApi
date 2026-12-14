@@ -44,10 +44,8 @@ async function buscarComCache(id) {
   return p;
 }
 
-// Devolve { tipos, imagem, imagemShiny, stats, habilidades, habilidadeOculta }
-// de qualquer variante (espécie base ou forma), venha do JSON ou da API.
-export async function resolver(v) {
-  if (FONTE === "api") return buscarComCache(v.id);
+// Dados de uma variante lidos direto do JSON (síncrono; usado no primeiro desenho do cartão)
+export function dadosDoJson(v) {
   return {
     tipos: tiposDe(v),
     imagem: IMG(v.id),
@@ -56,4 +54,11 @@ export async function resolver(v) {
     habilidades: v.habilidades ?? [],
     habilidadeOculta: v.habilidadeOculta ?? null,
   };
+}
+
+// Devolve { tipos, imagem, imagemShiny, stats, habilidades, habilidadeOculta }
+// de qualquer variante (espécie base ou forma), venha do JSON ou da API.
+export async function resolver(v) {
+  if (FONTE === "api") return buscarComCache(v.id);
+  return dadosDoJson(v);
 }

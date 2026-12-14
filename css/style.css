@@ -42,7 +42,7 @@ nav a { padding:.3rem .75rem; border-radius:999px; text-decoration:none; color:v
 nav a:hover { border-color: var(--cor, #e3350d); }
 nav a[aria-current="page"] { background: var(--cor, #e3350d); color:#fff; border-color:transparent; }
 main { max-width:1000px; margin:0 auto; padding:1rem; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1rem; }
 .card { background:var(--surface); border:1px solid var(--borda); border-top:4px solid var(--cor);
   border-radius:12px; padding:1rem; text-align:center; transition:transform .15s; }
 .card:hover { transform: translateY(-3px); }
@@ -74,12 +74,7 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .card:has(.shiny-btn.ativo) { box-shadow:0 0 0 2px var(--cor), 0 0 16px var(--cor); }
 
 /* ---------- Status e habilidades ---------- */
-.grid { align-items:start; } /* abrir um painel não estica os vizinhos */
-.status-btn { grid-column:1 / -1; border:1px solid var(--cor); background:transparent; color:var(--fg);
-  border-radius:999px; cursor:pointer; }
-.status-btn:hover, .status-btn[aria-expanded="true"] { background:var(--cor); color:#fff; }
-.status { margin-top:.7rem; text-align:left; font-size:.8rem; }
-.status[hidden] { display:none; }
+.status { margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--borda); text-align:left; font-size:.8rem; }
 .status h3 { margin:.8rem 0 .35rem; font-size:.8rem; opacity:.75; }
 .aviso-status { margin:0; text-align:center; opacity:.7; }
 .stats { margin:0; display:grid; gap:.3rem; }
@@ -94,6 +89,11 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .chip.oculta { border-style:dashed; }
 .chip small { opacity:.7; }
 
-/* Texto da Pokédex (some quando o painel de status está aberto) */
+/* Texto da Pokédex */
 .descricao { margin:.7rem 0 0; font-size:.8rem; line-height:1.45; text-align:left; opacity:.85; }
-.descricao[hidden] { display:none; }
+
+/* Cartão em coluna: botões sempre alinhados no rodapé, mesmo com textos de tamanhos diferentes */
+.card { display:flex; flex-direction:column; }
+.card img { align-self:center; }
+.info { flex:1; }
+.acoes { margin-top:.9rem; }
