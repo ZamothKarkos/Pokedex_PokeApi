@@ -33,6 +33,7 @@ O projeto nasceu para eliminar a duplicação de um site com 9 páginas quase id
 | **Formas alternativas** | O botão **↻** percorre as formas do Pokémon (Normal → Mega → Gigantamax → …). A imagem **e os tipos** mudam conforme a forma (ex.: Mega Charizard X é Fogo/Dragão). |
 | **Versão shiny** | O botão **✨ Shiny** alterna a imagem normal/shiny. Funciona junto com as formas. |
 | **Menu único** | O cabeçalho é um Web Component reutilizado em todas as páginas, com destaque automático para a página atual. |
+| **Status base e habilidades** | O botão **📊 Status** abre, dentro do cartão, as barras dos 6 status base (HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade), o total e as habilidades (as ocultas aparecem marcadas). Muda junto com a forma escolhida. |
 | **Carregar mais** | Os cartões aparecem de 60 em 60, para a página ficar leve. |
 | **Tema claro/escuro** | Segue a preferência do sistema (`prefers-color-scheme`). |
 | **Responsivo e acessível** | Grade fluida, imagens com `alt`, botões com `aria-label`/`aria-pressed`, navegação com `aria-current`. |
@@ -65,14 +66,18 @@ pokedex/
 ├── tipo.html                   # Molde da página por tipo (?tipo=fire)
 ├── README.md
 ├── css/
-│   └── style.css               # Estilos (tema claro/escuro, grade, cartões, botões)
+│   └── style.css               # Estilos (temas, grade, cartões, botões, status)
 ├── components/
-│   └── site-header.js          # Web Component <site-header> (cabeçalho + menu)
+│   └── site-header.js          # Web Component <site-header> (menu, tema)
+├── img/
+│   └── pokebolas.jpg           # Padrão do fundo animado (tema claro)
 ├── js/
-│   ├── config.js               # Tipos/cores, fonte de dados e URLs das imagens
-│   └── cards.js                # Carrega dados, monta cartões e trata os botões
+│   ├── config.js               # Tipos/cores, status, fonte de dados e URLs das imagens
+│   ├── dados.js                # Leitura do JSON/PokéAPI (`resolver`)
+│   ├── card.js                 # Cartão: HTML, painel de status e botões
+│   └── cards.js                # Página: filtro por tipo e paginação
 └── data/
-    └── pokemons.json           # 1025 Pokémon, com tipos e formas
+    └── pokemons.json           # 1025 Pokémon, com tipos, formas, status e habilidades
 ```
 
 ---
@@ -100,23 +105,22 @@ Concentra o que é compartilhado:
 - `FONTE`: `"json"` (padrão) ou `"api"`;
 - `IMG(id)` e `IMG_SHINY(id)`: montam a URL da imagem oficial (normal e shiny) a partir do id.
 
-### `js/cards.js`
+### `js/dados.js`
 
-Principais blocos:
+Camada de dados. `lerJson()` busca `data/pokemons.json`; `resolver(variante)` devolve `{ tipos, imagem, imagemShiny, stats, habilidades, habilidadeOculta }` de qualquer variante (base ou forma), seja no modo `json` ou `api` (neste, com cache em `localStorage`).
+
+### `js/card.js`
 
 | Trecho | Papel |
 |---|---|
-| `lerJson()` | Faz `fetch` de `data/pokemons.json`. |
-| `buscarComCache(id)` | No modo `api`, consulta a PokéAPI e guarda o resultado no `localStorage` (evita requisições repetidas). |
-| `resolver(variante)` | Devolve `{ tipos, imagem, imagemShiny }` de qualquer variante (base ou forma), venha do JSON ou da API. |
 | `criarCard(p)` | Gera o HTML do cartão e registra o estado dele (forma atual, shiny ligado ou não). |
-| `atualizarCard(...)` | Atualiza imagem, selos de tipo, cor da borda e botões após um clique. |
-| *listener de clique* | Um único `click` no contêiner trata os botões **↻** e **✨** de todos os cartões (delegação de eventos). |
-| `iniciar()` | Lê `?tipo=`, filtra a lista, define o título e renderiza 60 cartões por vez com o botão "Carregar mais". |
+| `painelStatus(dados)` | Monta as barras de status, o total e as habilidades. |
+| `atualizarCard(...)` | Atualiza imagem, tipos, cor, painel de status e botões após uma troca. |
+| `ligarEventos(container)` | Um único `click` no contêiner trata **↻**, **✨** e **📊** de todos os cartões (delegação de eventos). |
 
-**Estado por cartão:** cada cartão guarda a lista de variantes (`[Normal, ...formas]`), o índice da forma atual e se o shiny está ativo. Se a API falhar durante uma troca, o estado anterior é restaurado.
+### `js/cards.js`
 
-**Regra do shiny:** se uma forma não tem imagem shiny (`semShiny: true`), o botão ✨ fica desabilitado; se o shiny estava ligado ao trocar para essa forma, o cartão volta para a imagem normal.
+Só a página: lê `?tipo=`, filtra a lista, define o título e renderiza 60 cartões por vez com o botão "Carregar mais".
 
 ### `css/style.css`
 
@@ -134,10 +138,12 @@ Lista de objetos, ordenada pelo número da Pokédex:
   "nome": "Charizard",
   "tipo": "fire",
   "tipo2": "flying",
+  "stats": [78, 84, 78, 109, 85, 100],
+  "habilidades": ["Blaze"],
+  "habilidadeOculta": "Solar Power",
   "formas": [
-    { "id": 10034, "nome": "Mega X", "tipo": "fire", "tipo2": "dragon" },
-    { "id": 10035, "nome": "Mega Y", "tipo": "fire", "tipo2": "flying" },
-    { "id": 10196, "nome": "Gigantamax", "tipo": "fire", "tipo2": "flying" }
+    { "id": 10034, "nome": "Mega X", "tipo": "fire", "tipo2": "dragon",
+      "stats": [78, 130, 111, 130, 85, 100], "habilidades": ["Tough Claws"] }
   ]
 }
 ```
@@ -148,7 +154,10 @@ Lista de objetos, ordenada pelo número da Pokédex:
 | `nome` | sim | Nome da espécie (em inglês, como na PokéAPI). |
 | `tipo` | sim | Tipo primário (um `slug` de `TIPOS`). |
 | `tipo2` | não | Tipo secundário, só quando existe. |
-| `formas` | não | Lista de formas alternativas. |
+| `stats` | sim | Status base, nesta ordem: HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade. |
+| `habilidades` | não | Habilidades normais (em inglês, como na PokéAPI). |
+| `habilidadeOculta` | não | Habilidade oculta, quando existe. |
+| `formas` | não | Lista de formas alternativas (cada uma com seus próprios `stats` e habilidades). |
 | `formas[].id` | sim | **Id da forma** na PokéAPI (≥ 10001), usado na imagem. |
 | `formas[].nome` | sim | Rótulo exibido no botão (em português). |
 | `formas[].tipo` / `tipo2` | sim / não | Tipos **da forma** (podem diferir da forma normal). |
@@ -181,6 +190,8 @@ Os cartões e botões funcionam igual nos dois modos, já que ambos passam pela 
 
 **Mudar nomes, cores ou rótulos dos tipos:** edite `TIPOS` em `js/config.js`.
 
+**Mudar os status exibidos:** edite `STATS` (rótulos) e `STAT_MAX` (valor da barra cheia) em `js/config.js`.
+
 **Mudar quantos cartões aparecem por vez:** altere `POR_PAGINA` em `js/cards.js`.
 
 **Mudar o visual:** edite as variáveis no topo de `css/style.css`.
@@ -203,7 +214,8 @@ Por ser 100% estático, pode ser publicado em qualquer serviço de hospedagem de
 - Os **nomes das formas** foram traduzidos para português a partir dos nomes em inglês; algum pode merecer ajuste.
 - Muitas formas são **apenas cosméticas** (por exemplo, os bonés do Pikachu): mudam a imagem, não os tipos.
 - Alguns Pokémon com duas formas de mesmo nome usam numeração (ex.: "Gigantamax 1" e "Gigantamax 2" no Urshifu).
-- **Não há busca por nome** nem página de detalhes (estatísticas, habilidades).
+- **Não há busca por nome** nem página de detalhes completa (só status base e habilidades, sem golpes, evoluções etc.).
+- Os **nomes das habilidades** estão em inglês.
 - As imagens dependem do GitHub; sem internet, os cartões aparecem sem figura.
 - O JSON é um retrato da PokéAPI na época em que foi gerado; Pokémon e formas lançados depois não aparecem até o arquivo ser atualizado.
 

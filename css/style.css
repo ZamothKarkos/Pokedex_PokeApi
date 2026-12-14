@@ -58,7 +58,8 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .tipos { min-height:1.6rem; }
 .card img { transition: opacity .15s; }
 .card img.trocando { opacity:.35; }
-.acoes { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); gap:.4rem; margin-top:.7rem; }
+.acoes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.4rem; margin-top:.7rem; }
+.acoes > .shiny-btn:first-child { grid-column:1 / -1; } /* sem botão de forma: Shiny ocupa a linha */
 .acoes > button { width:100%; min-width:0; padding:.35rem .4rem; font-size:.8rem; line-height:1.2;
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.2rem; text-align:center; }
 .forma-btn, .shiny-btn { padding:.3rem .8rem; border-radius:999px; cursor:pointer;
@@ -71,3 +72,25 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .shiny-btn:hover:not(:disabled), .shiny-btn.ativo { background:var(--cor); color:#fff; }
 .shiny-btn:disabled { opacity:.4; cursor:not-allowed; }
 .card:has(.shiny-btn.ativo) { box-shadow:0 0 0 2px var(--cor), 0 0 16px var(--cor); }
+
+/* ---------- Status e habilidades ---------- */
+.grid { align-items:start; } /* abrir um painel não estica os vizinhos */
+.status-btn { grid-column:1 / -1; border:1px solid var(--cor); background:transparent; color:var(--fg);
+  border-radius:999px; cursor:pointer; }
+.status-btn:hover, .status-btn[aria-expanded="true"] { background:var(--cor); color:#fff; }
+.status { margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--borda);
+  text-align:left; font-size:.8rem; }
+.status[hidden] { display:none; }
+.status h3 { margin:.8rem 0 .35rem; font-size:.8rem; opacity:.75; }
+.aviso-status { margin:0; text-align:center; opacity:.7; }
+.stats { margin:0; display:grid; gap:.3rem; }
+.stat { display:grid; grid-template-columns:4.4rem 2rem 1fr; align-items:center; gap:.4rem; }
+.stat dt { opacity:.75; }
+.stat dd { margin:0; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+.barra-stat { height:.45rem; border-radius:999px; background:var(--borda); overflow:hidden; }
+.barra-stat i { display:block; height:100%; background:var(--cor); border-radius:inherit; }
+.stat.total { margin-top:.2rem; padding-top:.3rem; border-top:1px solid var(--borda); }
+.habilidades { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem; }
+.chip { padding:.1rem .6rem; border-radius:999px; border:1px solid var(--cor); }
+.chip.oculta { border-style:dashed; }
+.chip small { opacity:.7; }

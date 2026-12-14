@@ -29,3 +29,17 @@ export const IMG = (id) =>
 
 export const IMG_SHINY = (id) =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${id}.png`;
+
+// Status base, na ordem em que aparecem no JSON (`stats: [hp, atq, def, atqEsp, defEsp, vel]`)
+// `api` = nome do status na PokéAPI (usado só no modo "api").
+export const STATS = [
+  { api: "hp",              label: "HP" },
+  { api: "attack",          label: "Ataque" },
+  { api: "defense",         label: "Defesa" },
+  { api: "special-attack",  label: "Atq. Esp." },
+  { api: "special-defense", label: "Def. Esp." },
+  { api: "speed",           label: "Velocidade" },
+];
+
+// Maior status base possível (Blissey, HP 255): define a barra cheia.
+export const STAT_MAX = 255;
