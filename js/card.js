@@ -49,6 +49,10 @@ export function criarCard(p) {
       <img src="${IMG(p.id)}" alt="${p.nome}" loading="lazy" width="200" height="200">
       <h2><small>#${String(p.id).padStart(3, "0")}</small> ${p.nome}</h2>
       <div class="tipos" aria-live="polite">${badges(tiposDe(p))}</div>
+      <div class="info">
+        ${p.descricao ? `<p class="descricao">${p.descricao}</p>` : ""}
+        <section class="status" id="status-${p.id}" hidden></section>
+      </div>
       <div class="acoes">
         ${botaoForma}
         <button type="button" class="shiny-btn" aria-pressed="false"
@@ -56,7 +60,6 @@ export function criarCard(p) {
         <button type="button" class="status-btn" aria-expanded="false" aria-controls="status-${p.id}"
           aria-label="Mostrar status e habilidades de ${p.nome}">📊 Status</button>
       </div>
-      <section class="status" id="status-${p.id}" hidden></section>
     </article>`;
 }
 
@@ -91,12 +94,23 @@ function atualizarCard(card, est, dados) {
 }
 
 // ---------- Botões ----------
+// Alterna entre o texto da Pokédex e o painel de status/habilidades (no mesmo lugar do cartão)
 async function alternarStatus(btn, card, est) {
   const painel = card.querySelector(".status");
+  const descricao = card.querySelector(".descricao");
+  const nome = card.dataset.nome;
   const abrir = painel.hidden;
+
+  painel.hidden = !abrir;
+  if (descricao) descricao.hidden = abrir;
+  btn.setAttribute("aria-expanded", String(abrir));
+  btn.textContent = abrir ? "📖 Descrição" : "📊 Status";
+  btn.setAttribute("aria-label", abrir
+    ? `Mostrar a descrição de ${nome}`
+    : `Mostrar status e habilidades de ${nome}`);
+
   if (abrir && !est.painelPronto) {
     painel.innerHTML = '<p class="aviso-status">Carregando…</p>';
-    painel.hidden = false;
     try {
       painel.innerHTML = painelStatus(await resolver(est.variantes[est.atual]));
       est.painelPronto = true;
@@ -105,8 +119,6 @@ async function alternarStatus(btn, card, est) {
       painel.innerHTML = '<p class="aviso-status erro">Não foi possível carregar os status.</p>';
     }
   }
-  painel.hidden = !abrir;
-  btn.setAttribute("aria-expanded", String(abrir));
 }
 
 async function trocarVariante(btn, card, est) {

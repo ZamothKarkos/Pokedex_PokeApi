@@ -78,8 +78,7 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .status-btn { grid-column:1 / -1; border:1px solid var(--cor); background:transparent; color:var(--fg);
   border-radius:999px; cursor:pointer; }
 .status-btn:hover, .status-btn[aria-expanded="true"] { background:var(--cor); color:#fff; }
-.status { margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--borda);
-  text-align:left; font-size:.8rem; }
+.status { margin-top:.7rem; text-align:left; font-size:.8rem; }
 .status[hidden] { display:none; }
 .status h3 { margin:.8rem 0 .35rem; font-size:.8rem; opacity:.75; }
 .aviso-status { margin:0; text-align:center; opacity:.7; }
@@ -94,3 +93,7 @@ main { max-width:1000px; margin:0 auto; padding:1rem; }
 .chip { padding:.1rem .6rem; border-radius:999px; border:1px solid var(--cor); }
 .chip.oculta { border-style:dashed; }
 .chip small { opacity:.7; }
+
+/* Texto da Pokédex (some quando o painel de status está aberto) */
+.descricao { margin:.7rem 0 0; font-size:.8rem; line-height:1.45; text-align:left; opacity:.85; }
+.descricao[hidden] { display:none; }

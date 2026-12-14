@@ -33,7 +33,8 @@ O projeto nasceu para eliminar a duplicação de um site com 9 páginas quase id
 | **Formas alternativas** | O botão **↻** percorre as formas do Pokémon (Normal → Mega → Gigantamax → …). A imagem **e os tipos** mudam conforme a forma (ex.: Mega Charizard X é Fogo/Dragão). |
 | **Versão shiny** | O botão **✨ Shiny** alterna a imagem normal/shiny. Funciona junto com as formas. |
 | **Menu único** | O cabeçalho é um Web Component reutilizado em todas as páginas, com destaque automático para a página atual. |
-| **Status base e habilidades** | O botão **📊 Status** abre, dentro do cartão, as barras dos 6 status base (HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade), o total e as habilidades (as ocultas aparecem marcadas). Muda junto com a forma escolhida. |
+| **Texto da Pokédex** | Todo cartão mostra a descrição oficial do Pokémon. |
+| **Status base e habilidades** | O botão **📊 Status** troca, no mesmo lugar do cartão, o texto da Pokédex pelas barras dos 6 status base (HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade), o total e as habilidades (as ocultas aparecem marcadas). Muda junto com a forma escolhida; o botão vira **📖 Descrição** e volta ao texto. |
 | **Carregar mais** | Os cartões aparecem de 60 em 60, para a página ficar leve. |
 | **Tema claro/escuro** | Segue a preferência do sistema (`prefers-color-scheme`). |
 | **Responsivo e acessível** | Grade fluida, imagens com `alt`, botões com `aria-label`/`aria-pressed`, navegação com `aria-current`. |
@@ -138,6 +139,7 @@ Lista de objetos, ordenada pelo número da Pokédex:
   "nome": "Charizard",
   "tipo": "fire",
   "tipo2": "flying",
+  "descricao": "Its wings can carry this Pokémon close to an altitude of 4,600 feet. …",
   "stats": [78, 84, 78, 109, 85, 100],
   "habilidades": ["Blaze"],
   "habilidadeOculta": "Solar Power",
@@ -154,6 +156,7 @@ Lista de objetos, ordenada pelo número da Pokédex:
 | `nome` | sim | Nome da espécie (em inglês, como na PokéAPI). |
 | `tipo` | sim | Tipo primário (um `slug` de `TIPOS`). |
 | `tipo2` | não | Tipo secundário, só quando existe. |
+| `descricao` | não | Texto da Pokédex da espécie (em inglês). As formas reutilizam o texto da espécie. |
 | `stats` | sim | Status base, nesta ordem: HP, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade. |
 | `habilidades` | não | Habilidades normais (em inglês, como na PokéAPI). |
 | `habilidadeOculta` | não | Habilidade oculta, quando existe. |
@@ -190,6 +193,8 @@ Os cartões e botões funcionam igual nos dois modos, já que ambos passam pela 
 
 **Mudar nomes, cores ou rótulos dos tipos:** edite `TIPOS` em `js/config.js`.
 
+**Traduzir/editar o texto da Pokédex:** altere o campo `descricao` da espécie em `data/pokemons.json`.
+
 **Mudar os status exibidos:** edite `STATS` (rótulos) e `STAT_MAX` (valor da barra cheia) em `js/config.js`.
 
 **Mudar quantos cartões aparecem por vez:** altere `POR_PAGINA` em `js/cards.js`.
@@ -215,7 +220,7 @@ Por ser 100% estático, pode ser publicado em qualquer serviço de hospedagem de
 - Muitas formas são **apenas cosméticas** (por exemplo, os bonés do Pikachu): mudam a imagem, não os tipos.
 - Alguns Pokémon com duas formas de mesmo nome usam numeração (ex.: "Gigantamax 1" e "Gigantamax 2" no Urshifu).
 - **Não há busca por nome** nem página de detalhes completa (só status base e habilidades, sem golpes, evoluções etc.).
-- Os **nomes das habilidades** estão em inglês.
+- Os **nomes das habilidades** e os **textos da Pokédex** estão em inglês (a PokéAPI não tem textos em português).
 - As imagens dependem do GitHub; sem internet, os cartões aparecem sem figura.
 - O JSON é um retrato da PokéAPI na época em que foi gerado; Pokémon e formas lançados depois não aparecem até o arquivo ser atualizado.
 
